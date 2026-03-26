@@ -1,74 +1,54 @@
-// src/components/Home.tsx
+import { useState } from 'react'
 import { useWallet } from '@txnlab/use-wallet-react'
-import React, { useState } from 'react'
 import ConnectWallet from './components/ConnectWallet'
-import Transact from './components/Transact'
 import AppCalls from './components/AppCalls'
+import GoalList from './components/GoalList' // <--- 1. IMPORT OUR NEW COMPONENT
 
-interface HomeProps {}
-
-const Home: React.FC<HomeProps> = () => {
+const Home = () => {
   const [openWalletModal, setOpenWalletModal] = useState<boolean>(false)
-  const [openDemoModal, setOpenDemoModal] = useState<boolean>(false)
-  const [appCallsDemoModal, setAppCallsDemoModal] = useState<boolean>(false)
+  const [openAppCallsModal, setOpenAppCallsModal] = useState<boolean>(false)
+  
   const { activeAddress } = useWallet()
 
-  const toggleWalletModal = () => {
-    setOpenWalletModal(!openWalletModal)
-  }
-
-  const toggleDemoModal = () => {
-    setOpenDemoModal(!openDemoModal)
-  }
-
-  const toggleAppCallsModal = () => {
-    setAppCallsDemoModal(!appCallsDemoModal)
-  }
-
   return (
-    <div className="hero min-h-screen bg-teal-400">
-      <div className="hero-content text-center rounded-lg p-6 max-w-md bg-white mx-auto">
-        <div className="max-w-md">
-          <h1 className="text-4xl">
-            Welcome to <div className="font-bold">AlgoKit 🙂</div>
-          </h1>
-          <p className="py-6">
-            This starter has been generated using official AlgoKit React template. Refer to the resource below for next steps.
-          </p>
+    // Changed justify-center to py-12 so the page can scroll if you have lots of goals!
+    <div className="min-h-screen bg-teal-500 flex flex-col items-center py-12 p-4">
+      <div className="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full text-center">
+        <h1 className="text-4xl font-bold mb-4 text-gray-800">SaveGoal 💰</h1>
+        <p className="text-gray-600 mb-8">Lock your savings on the blockchain. Hit your goals, unlock your funds.</p>
 
-          <div className="grid">
-            <a
-              data-test-id="getting-started"
-              className="btn btn-primary m-2"
-              target="_blank"
-              href="https://github.com/algorandfoundation/algokit-cli"
+        {activeAddress ? (
+          <div className="space-y-4">
+            <p className="text-sm text-green-700 font-semibold border border-green-200 bg-green-50 p-2 rounded">
+              ✅ Wallet Connected: <br/> 
+              <span className="font-mono">{activeAddress.substring(0, 10)}...{activeAddress.substring(activeAddress.length - 4)}</span>
+            </p>
+            <button
+              className="btn btn-primary w-full"
+              onClick={() => setOpenAppCallsModal(true)}
             >
-              Getting started
-            </a>
-
-            <div className="divider" />
-            <button data-test-id="connect-wallet" className="btn m-2" onClick={toggleWalletModal}>
-              Wallet Connection
+              + Create New Vault
             </button>
-
-            {activeAddress && (
-              <button data-test-id="transactions-demo" className="btn m-2" onClick={toggleDemoModal}>
-                Transactions Demo
-              </button>
-            )}
-
-            {activeAddress && (
-              <button data-test-id="appcalls-demo" className="btn m-2" onClick={toggleAppCallsModal}>
-                Contract Interactions Demo
-              </button>
-            )}
           </div>
-
-          <ConnectWallet openModal={openWalletModal} closeModal={toggleWalletModal} />
-          <Transact openModal={openDemoModal} setModalState={setOpenDemoModal} />
-          <AppCalls openModal={appCallsDemoModal} setModalState={setAppCallsDemoModal} />
-        </div>
+        ) : (
+          <div className="space-y-4">
+            <p className="text-sm text-red-500 font-semibold">Please connect a wallet to view your goals.</p>
+            <button
+              className="btn btn-primary w-full"
+              onClick={() => setOpenWalletModal(true)}
+            >
+              Connect Wallet
+            </button>
+          </div>
+        )}
       </div>
+
+      {/* 2. DROP THE DASHBOARD HERE! It only shows if a wallet is connected */}
+      {activeAddress && <GoalList />}
+
+      {/* Hidden Modals */}
+      <ConnectWallet openModal={openWalletModal} closeModal={() => setOpenWalletModal(false)} />
+      <AppCalls openModal={openAppCallsModal} setModalState={setOpenAppCallsModal} />
     </div>
   )
 }

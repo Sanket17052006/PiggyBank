@@ -1,10 +1,12 @@
-import { useWallet } from '@txnlab/use-wallet-react'
-import { useSnackbar } from 'notistack'
 import { useState } from 'react'
-import { PiggyContractFactory } from '../contracts/PiggyContract'
-import { OnSchemaBreak, OnUpdate } from '@algorandfoundation/algokit-utils/types/app'
-import { getAlgodConfigFromViteEnvironment, getIndexerConfigFromViteEnvironment } from '../utils/network/getAlgoClientConfigs'
-import { AlgorandClient } from '@algorandfoundation/algokit-utils'
+import { useSnackbar } from 'notistack'
+import { useWallet } from '@txnlab/use-wallet-react'
+
+// FIX 1: Import the new, powerful AlgorandClient wrapper!
+import { AlgorandClient } from '@algorandfoundation/algokit-utils' 
+
+// We import the generated client!
+import { SaveGoalContractClient } from '../contracts/SaveGoalContract'
 
 interface AppCallsInterface {
   openModal: boolean
@@ -12,85 +14,125 @@ interface AppCallsInterface {
 }
 
 const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
-  const [loading, setLoading] = useState<boolean>(false)
-  const [contractInput, setContractInput] = useState<string>('')
+  const [loading, setLoading] = useState(false)
+  const [goalName, setGoalName] = useState("")
+  const [targetAmount, setTargetAmount] = useState("")
+  const [deadline, setDeadline] = useState("")
+  
   const { enqueueSnackbar } = useSnackbar()
-  const { transactionSigner, activeAddress } = useWallet()
+  const { transactionSigner, activeAddress } = useWallet() 
 
-  const algodConfig = getAlgodConfigFromViteEnvironment()
-  const indexerConfig = getIndexerConfigFromViteEnvironment()
-  const algorand = AlgorandClient.fromConfig({
-    algodConfig,
-    indexerConfig,
-  })
-  algorand.setDefaultSigner(transactionSigner)
+  // YOUR SPECIFIC SMART CONTRACT APP ID!
+  const APP_ID = 1002n
 
-  const sendAppCall = async () => {
+  const handleCreateGoal = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!activeAddress || !transactionSigner) {
+      enqueueSnackbar('Please connect wallet first', { variant: 'error' })
+      return
+    }
+
     setLoading(true)
+    try {
+      // FIX 2: Automatically connect to your Docker LocalNet
+      const algorand = AlgorandClient.defaultLocalNet()
 
-    // Please note, in typical production scenarios,
-    // you wouldn't want to use deploy directly from your frontend.
-    // Instead, you would deploy your contract on your backend and reference it by id.
-    // Given the simplicity of the starter contract, we are deploying it on the frontend
-    // for demonstration purposes.
-    const factory = new PiggyContractFactory({
-      defaultSender: activeAddress ?? undefined,
-      algorand,
-    })
-    const deployResult = await factory
-      .deploy({
-        onSchemaBreak: OnSchemaBreak.AppendApp,
-        onUpdate: OnUpdate.AppendApp,
-      })
-      .catch((e: Error) => {
-        enqueueSnackbar(`Error deploying the contract: ${e.message}`, { variant: 'error' })
-        setLoading(false)
-        return undefined
+      // FIX 3: Pass it specifically as 'algorand' (not 'algod')
+      const appClient = new SaveGoalContractClient({
+        appId: APP_ID,
+        algorand: algorand,
+        defaultSender: activeAddress,
+        defaultSigner: transactionSigner
       })
 
-    if (!deployResult) {
-      return
-    }
+      // Convert Data for the Blockchain
+      const targetNumber = Math.round(parseFloat(targetAmount) * 1_000_000)
+      const targetMicroAlgo = BigInt(targetNumber)
+      
+      const deadlineNumber = Math.floor(new Date(deadline).getTime() / 1000)
+      const deadlineTimestamp = BigInt(deadlineNumber)
 
-    const { appClient } = deployResult
+      // EXECUTE THE SMART CONTRACT FUNCTION!
+      await appClient.send.createGoal({
+        args: [
+          goalName, 
+          targetMicroAlgo, 
+          deadlineTimestamp
+        ]
+      })
 
-    const response = await appClient.send.hello({ args: { name: contractInput } }).catch((e: Error) => {
-      enqueueSnackbar(`Error calling the contract: ${e.message}`, { variant: 'error' })
+      enqueueSnackbar(`Success! Goal "${goalName}" is now locked on the blockchain!`, { variant: 'success' })
+      setGoalName("")
+      setTargetAmount("")
+      setDeadline("")
+      
+    } catch (e: any) {
+      console.error(e)
+      enqueueSnackbar(`Transaction Failed: ${e.message}`, { variant: 'error' })
+    } finally {
       setLoading(false)
-      return undefined
-    })
-
-    if (!response) {
-      return
     }
-
-    enqueueSnackbar(`Response from the contract: ${response.return}`, { variant: 'success' })
-    setLoading(false)
   }
 
   return (
-    <dialog id="appcalls_modal" className={`modal ${openModal ? 'modal-open' : ''} bg-slate-200`}>
-      <form method="dialog" className="modal-box">
-        <h3 className="font-bold text-lg">Say hello to your Algorand smart contract</h3>
-        <br />
-        <input
-          type="text"
-          placeholder="Provide input to hello function"
-          className="input input-bordered w-full"
-          value={contractInput}
-          onChange={(e) => {
-            setContractInput(e.target.value)
-          }}
-        />
-        <div className="modal-action ">
-          <button className="btn" onClick={() => setModalState(!openModal)}>
-            Close
-          </button>
-          <button className={`btn`} onClick={sendAppCall}>
-            {loading ? <span className="loading loading-spinner" /> : 'Send application call'}
-          </button>
-        </div>
-      </form>
+    <dialog id="appcalls-modal" className={`modal ${openModal ? 'modal-open' : ''}`}>
+      <div className="modal-box bg-white text-gray-800">
+        <h3 className="font-bold text-2xl mb-6 text-teal-600">Create a New Vault 🔒</h3>
+        
+        <form onSubmit={handleCreateGoal} className="space-y-4">
+          <div>
+            <label className="block text-sm font-bold mb-2">Goal Name (e.g., MacBook Pro)</label>
+            <input 
+              type="text" 
+              required
+              className="input input-bordered w-full bg-gray-50 text-gray-900" 
+              value={goalName}
+              onChange={(e) => setGoalName(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-bold mb-2">Target Amount (ALGO)</label>
+            <input 
+              type="number" 
+              step="0.1"
+              required
+              className="input input-bordered w-full bg-gray-50 text-gray-900" 
+              value={targetAmount}
+              onChange={(e) => setTargetAmount(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-bold mb-2">Unlock Deadline</label>
+            <input 
+              type="datetime-local" 
+              required
+              className="input input-bordered w-full bg-gray-50 text-gray-900" 
+              value={deadline}
+              onChange={(e) => setDeadline(e.target.value)}
+            />
+          </div>
+
+          <div className="modal-action mt-6">
+            <button 
+              type="button" 
+              className="btn btn-ghost" 
+              onClick={() => setModalState(false)}
+              disabled={loading}
+            >
+              Cancel
+            </button>
+            <button 
+              type="submit" 
+              className="btn bg-teal-500 hover:bg-teal-600 text-white border-none"
+              disabled={loading}
+            >
+              {loading ? <span className="loading loading-spinner"></span> : "Lock Goal on Blockchain"}
+            </button>
+          </div>
+        </form>
+      </div>
     </dialog>
   )
 }

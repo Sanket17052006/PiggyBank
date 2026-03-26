@@ -1,0 +1,1726 @@
+{
+  "version": 3,
+  "sources": [
+    "../../piggy_contract/contract.py"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;AASA;;AAAA;;;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;AAAA;;;;;;;;;AAMK;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAG2B;AAAjB;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAP;AACO;;AAAW;;AAAX;AAAP;AAGwB;;AAAA;AAAA;;AAAA;AAAA;AAGL;AAHK;AAAA;AAAxB;AAPH;AAAA;AAaA;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;;AAGU;;AAAA;;AAAiB;;AAAjB;AAAP;AACO;AAAA;;AAAP;AAAA;AACoB;AAAb;;AAAA;AAAA;AAAA;AAAA;;AAAP;AAGO;AAAA;AAAA;AAGP;;AAAA;AAAA;;AAAA;AAAA;AAGA;;AAAA;AAAA;AAdH;AAAA;AAgBA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;;AAGuB;AAAb;AAAA;AAAA;AAAA;AAAA;;AAAP;AAGO;AAAA;AAAA;AAGM;AAAA;;AAAA;AAAuB;;AAAA;AAAA;AAAvB;;AAAA;AACK;;AAA2B;;AAAA;AAAA;AAA3B;AAEX;AAAP;AAGA;AACa;;;;;;AADb;;;AAAA;;;AAAA;AAMA;;AArBH;AAAA",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "algopy.arc4.ARC4Contract.approval_program",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 0 1 2 8"
+    },
+    "7": {
+      "op": "bytecblock \"goals\""
+    },
+    "15": {
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "17": {
+      "op": "bz main___algopy_default_create@12",
+      "stack_out": []
+    },
+    "20": {
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "22": {
+      "op": "!",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "23": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "24": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "26": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "27": {
+      "op": "pushbytess 0x0a12d1af 0x56e4c6c3 0x20f59070 // method \"create_goal(string,uint64,uint64)void\", method \"deposit(pay,string)void\", method \"withdraw(string)void\"",
+      "defined_out": [
+        "Method(create_goal(string,uint64,uint64)void)",
+        "Method(deposit(pay,string)void)",
+        "Method(withdraw(string)void)"
+      ],
+      "stack_out": [
+        "Method(create_goal(string,uint64,uint64)void)",
+        "Method(deposit(pay,string)void)",
+        "Method(withdraw(string)void)"
+      ]
+    },
+    "44": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(create_goal(string,uint64,uint64)void)",
+        "Method(deposit(pay,string)void)",
+        "Method(withdraw(string)void)",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "Method(create_goal(string,uint64,uint64)void)",
+        "Method(deposit(pay,string)void)",
+        "Method(withdraw(string)void)",
+        "tmp%6#0"
+      ]
+    },
+    "47": {
+      "op": "match create_goal deposit withdraw",
+      "stack_out": []
+    },
+    "55": {
+      "op": "err"
+    },
+    "56": {
+      "block": "main___algopy_default_create@12",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "tmp%7#0"
+      ]
+    },
+    "58": {
+      "op": "!",
+      "defined_out": [
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0"
+      ]
+    },
+    "59": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%8#0",
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%8#0",
+        "tmp%9#0"
+      ]
+    },
+    "61": {
+      "op": "!",
+      "defined_out": [
+        "tmp%10#0",
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0",
+        "tmp%10#0"
+      ]
+    },
+    "62": {
+      "op": "&&",
+      "defined_out": [
+        "tmp%11#0"
+      ],
+      "stack_out": [
+        "tmp%11#0"
+      ]
+    },
+    "63": {
+      "op": "return",
+      "defined_out": [],
+      "stack_out": []
+    },
+    "64": {
+      "subroutine": "smart_contracts.piggy_contract.contract.SaveGoalContract.create_goal[routing]",
+      "params": {},
+      "block": "create_goal",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "67": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "68": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)",
+        "0"
+      ]
+    },
+    "69": {
+      "error": "invalid array length header",
+      "op": "extract_uint16 // on error: invalid array length header",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "70": {
+      "op": "intc_2 // 2",
+      "defined_out": [
+        "2",
+        "aggregate%array_length%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "aggregate%array_length%0#0",
+        "2"
+      ]
+    },
+    "71": {
+      "op": "+",
+      "defined_out": [
+        "add%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "add%0#0"
+      ]
+    },
+    "72": {
+      "op": "dig 1",
+      "stack_out": [
+        "tmp%0#0",
+        "add%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "74": {
+      "op": "len",
+      "defined_out": [
+        "add%0#0",
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "add%0#0",
+        "len%0#0"
+      ]
+    },
+    "75": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "eq%0#0"
+      ]
+    },
+    "76": {
+      "error": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
+      "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "77": {
+      "op": "extract 2 0",
+      "defined_out": [
+        "goal_name#0"
+      ],
+      "stack_out": [
+        "goal_name#0"
+      ]
+    },
+    "80": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "goal_name#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "tmp%2#0"
+      ]
+    },
+    "83": {
+      "op": "dup",
+      "defined_out": [
+        "goal_name#0",
+        "tmp%2#0",
+        "tmp%2#0 (copy)"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "tmp%2#0",
+        "tmp%2#0 (copy)"
+      ]
+    },
+    "84": {
+      "op": "len",
+      "defined_out": [
+        "goal_name#0",
+        "len%1#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "tmp%2#0",
+        "len%1#0"
+      ]
+    },
+    "85": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "goal_name#0",
+        "len%1#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "tmp%2#0",
+        "len%1#0",
+        "8"
+      ]
+    },
+    "86": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0",
+        "goal_name#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "tmp%2#0",
+        "eq%1#0"
+      ]
+    },
+    "87": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "goal_name#0",
+        "tmp%2#0"
+      ]
+    },
+    "88": {
+      "op": "btoi",
+      "defined_out": [
+        "goal_name#0",
+        "target#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "target#0"
+      ]
+    },
+    "89": {
+      "op": "txna ApplicationArgs 3",
+      "defined_out": [
+        "goal_name#0",
+        "target#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "target#0",
+        "tmp%4#0"
+      ]
+    },
+    "92": {
+      "op": "dup",
+      "defined_out": [
+        "goal_name#0",
+        "target#0",
+        "tmp%4#0",
+        "tmp%4#0 (copy)"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "target#0",
+        "tmp%4#0",
+        "tmp%4#0 (copy)"
+      ]
+    },
+    "93": {
+      "op": "len",
+      "defined_out": [
+        "goal_name#0",
+        "len%2#0",
+        "target#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "target#0",
+        "tmp%4#0",
+        "len%2#0"
+      ]
+    },
+    "94": {
+      "op": "intc_3 // 8",
+      "stack_out": [
+        "goal_name#0",
+        "target#0",
+        "tmp%4#0",
+        "len%2#0",
+        "8"
+      ]
+    },
+    "95": {
+      "op": "==",
+      "defined_out": [
+        "eq%2#0",
+        "goal_name#0",
+        "target#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "target#0",
+        "tmp%4#0",
+        "eq%2#0"
+      ]
+    },
+    "96": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "goal_name#0",
+        "target#0",
+        "tmp%4#0"
+      ]
+    },
+    "97": {
+      "op": "btoi",
+      "defined_out": [
+        "deadline#0",
+        "goal_name#0",
+        "target#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "target#0",
+        "deadline#0"
+      ]
+    },
+    "98": {
+      "op": "bytec_0 // \"goals\"",
+      "defined_out": [
+        "\"goals\"",
+        "deadline#0",
+        "goal_name#0",
+        "target#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "target#0",
+        "deadline#0",
+        "\"goals\""
+      ]
+    },
+    "99": {
+      "op": "uncover 3",
+      "stack_out": [
+        "target#0",
+        "deadline#0",
+        "\"goals\"",
+        "goal_name#0"
+      ]
+    },
+    "101": {
+      "op": "concat",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "deadline#0",
+        "target#0"
+      ],
+      "stack_out": [
+        "target#0",
+        "deadline#0",
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "102": {
+      "op": "dup",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "box_prefixed_key%0#0 (copy)",
+        "deadline#0",
+        "target#0"
+      ],
+      "stack_out": [
+        "target#0",
+        "deadline#0",
+        "box_prefixed_key%0#0",
+        "box_prefixed_key%0#0 (copy)"
+      ]
+    },
+    "103": {
+      "op": "box_len",
+      "defined_out": [
+        "_%0#0",
+        "box_prefixed_key%0#0",
+        "deadline#0",
+        "maybe_exists%0#0",
+        "target#0"
+      ],
+      "stack_out": [
+        "target#0",
+        "deadline#0",
+        "box_prefixed_key%0#0",
+        "_%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "104": {
+      "op": "bury 1",
+      "stack_out": [
+        "target#0",
+        "deadline#0",
+        "box_prefixed_key%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "106": {
+      "op": "!",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "deadline#0",
+        "target#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "target#0",
+        "deadline#0",
+        "box_prefixed_key%0#0",
+        "tmp%0#1"
+      ]
+    },
+    "107": {
+      "error": "Goal name already exists!",
+      "op": "assert // Goal name already exists!",
+      "stack_out": [
+        "target#0",
+        "deadline#0",
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "108": {
+      "op": "dig 1",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "deadline#0",
+        "deadline#0 (copy)",
+        "target#0"
+      ],
+      "stack_out": [
+        "target#0",
+        "deadline#0",
+        "box_prefixed_key%0#0",
+        "deadline#0 (copy)"
+      ]
+    },
+    "110": {
+      "op": "global LatestTimestamp",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "deadline#0",
+        "deadline#0 (copy)",
+        "target#0",
+        "tmp%1#1"
+      ],
+      "stack_out": [
+        "target#0",
+        "deadline#0",
+        "box_prefixed_key%0#0",
+        "deadline#0 (copy)",
+        "tmp%1#1"
+      ]
+    },
+    "112": {
+      "op": ">",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "deadline#0",
+        "target#0",
+        "tmp%2#1"
+      ],
+      "stack_out": [
+        "target#0",
+        "deadline#0",
+        "box_prefixed_key%0#0",
+        "tmp%2#1"
+      ]
+    },
+    "113": {
+      "error": "Deadline must be in the future",
+      "op": "assert // Deadline must be in the future",
+      "stack_out": [
+        "target#0",
+        "deadline#0",
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "114": {
+      "op": "uncover 2",
+      "stack_out": [
+        "deadline#0",
+        "box_prefixed_key%0#0",
+        "target#0"
+      ]
+    },
+    "116": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "box_prefixed_key%0#0",
+        "deadline#0"
+      ],
+      "stack_out": [
+        "deadline#0",
+        "box_prefixed_key%0#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "117": {
+      "op": "uncover 2",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "aggregate%val_as_bytes%0#0",
+        "deadline#0"
+      ]
+    },
+    "119": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%val_as_bytes%1#0",
+        "box_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%val_as_bytes%1#0"
+      ]
+    },
+    "120": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%1#0",
+        "box_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "aggregate%head%1#0"
+      ]
+    },
+    "121": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "aggregate%head%1#0",
+        "0"
+      ]
+    },
+    "122": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%head%1#0",
+        "aggregate%val_as_bytes%2#0",
+        "box_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "aggregate%head%1#0",
+        "aggregate%val_as_bytes%2#0"
+      ]
+    },
+    "123": {
+      "op": "concat",
+      "defined_out": [
+        "aggregate%head%2#0",
+        "box_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "aggregate%head%2#0"
+      ]
+    },
+    "124": {
+      "op": "box_put",
+      "stack_out": []
+    },
+    "125": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "126": {
+      "op": "return",
+      "stack_out": []
+    },
+    "127": {
+      "subroutine": "smart_contracts.piggy_contract.contract.SaveGoalContract.deposit[routing]",
+      "params": {},
+      "block": "deposit",
+      "stack_in": [],
+      "op": "txn GroupIndex",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "129": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "1"
+      ]
+    },
+    "130": {
+      "op": "-",
+      "defined_out": [
+        "ptxn#0"
+      ],
+      "stack_out": [
+        "ptxn#0"
+      ]
+    },
+    "131": {
+      "op": "dup",
+      "defined_out": [
+        "ptxn#0",
+        "ptxn#0 (copy)"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "ptxn#0 (copy)"
+      ]
+    },
+    "132": {
+      "op": "gtxns TypeEnum",
+      "defined_out": [
+        "gtxn_type%0#0",
+        "ptxn#0"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "gtxn_type%0#0"
+      ]
+    },
+    "134": {
+      "op": "intc_1 // pay",
+      "defined_out": [
+        "gtxn_type%0#0",
+        "pay",
+        "ptxn#0"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "gtxn_type%0#0",
+        "pay"
+      ]
+    },
+    "135": {
+      "op": "==",
+      "defined_out": [
+        "gtxn_type_matches%0#0",
+        "ptxn#0"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "gtxn_type_matches%0#0"
+      ]
+    },
+    "136": {
+      "error": "transaction type is pay",
+      "op": "assert // transaction type is pay",
+      "stack_out": [
+        "ptxn#0"
+      ]
+    },
+    "137": {
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "ptxn#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "tmp%1#0"
+      ]
+    },
+    "140": {
+      "op": "dup",
+      "defined_out": [
+        "ptxn#0",
+        "tmp%1#0",
+        "tmp%1#0 (copy)"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "tmp%1#0",
+        "tmp%1#0 (copy)"
+      ]
+    },
+    "141": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "ptxn#0",
+        "tmp%1#0",
+        "tmp%1#0 (copy)"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "tmp%1#0",
+        "tmp%1#0 (copy)",
+        "0"
+      ]
+    },
+    "142": {
+      "error": "invalid array length header",
+      "op": "extract_uint16 // on error: invalid array length header",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "ptxn#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "tmp%1#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "143": {
+      "op": "intc_2 // 2",
+      "defined_out": [
+        "2",
+        "aggregate%array_length%0#0",
+        "ptxn#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "tmp%1#0",
+        "aggregate%array_length%0#0",
+        "2"
+      ]
+    },
+    "144": {
+      "op": "+",
+      "defined_out": [
+        "add%0#0",
+        "ptxn#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "tmp%1#0",
+        "add%0#0"
+      ]
+    },
+    "145": {
+      "op": "dig 1",
+      "stack_out": [
+        "ptxn#0",
+        "tmp%1#0",
+        "add%0#0",
+        "tmp%1#0 (copy)"
+      ]
+    },
+    "147": {
+      "op": "len",
+      "defined_out": [
+        "add%0#0",
+        "len%0#0",
+        "ptxn#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "tmp%1#0",
+        "add%0#0",
+        "len%0#0"
+      ]
+    },
+    "148": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "ptxn#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "tmp%1#0",
+        "eq%0#0"
+      ]
+    },
+    "149": {
+      "error": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
+      "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
+      "stack_out": [
+        "ptxn#0",
+        "tmp%1#0"
+      ]
+    },
+    "150": {
+      "op": "extract 2 0",
+      "defined_out": [
+        "goal_name#0",
+        "ptxn#0"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "goal_name#0"
+      ]
+    },
+    "153": {
+      "op": "dig 1",
+      "stack_out": [
+        "ptxn#0",
+        "goal_name#0",
+        "ptxn#0 (copy)"
+      ]
+    },
+    "155": {
+      "op": "gtxns Receiver",
+      "defined_out": [
+        "goal_name#0",
+        "ptxn#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "goal_name#0",
+        "tmp%0#1"
+      ]
+    },
+    "157": {
+      "op": "global CurrentApplicationAddress",
+      "defined_out": [
+        "goal_name#0",
+        "ptxn#0",
+        "tmp%0#1",
+        "tmp%1#1"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "goal_name#0",
+        "tmp%0#1",
+        "tmp%1#1"
+      ]
+    },
+    "159": {
+      "op": "==",
+      "defined_out": [
+        "goal_name#0",
+        "ptxn#0",
+        "tmp%2#1"
+      ],
+      "stack_out": [
+        "ptxn#0",
+        "goal_name#0",
+        "tmp%2#1"
+      ]
+    },
+    "160": {
+      "error": "Payment must be sent to the contract escrow",
+      "op": "assert // Payment must be sent to the contract escrow",
+      "stack_out": [
+        "ptxn#0",
+        "goal_name#0"
+      ]
+    },
+    "161": {
+      "op": "swap",
+      "stack_out": [
+        "goal_name#0",
+        "ptxn#0"
+      ]
+    },
+    "162": {
+      "op": "gtxns Amount",
+      "defined_out": [
+        "goal_name#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "tmp%3#0"
+      ]
+    },
+    "164": {
+      "op": "dup",
+      "defined_out": [
+        "goal_name#0",
+        "tmp%3#0",
+        "tmp%3#0 (copy)"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "tmp%3#0",
+        "tmp%3#0 (copy)"
+      ]
+    },
+    "165": {
+      "error": "Deposit must be greater than 0",
+      "op": "assert // Deposit must be greater than 0",
+      "stack_out": [
+        "goal_name#0",
+        "tmp%3#0"
+      ]
+    },
+    "166": {
+      "op": "bytec_0 // \"goals\"",
+      "defined_out": [
+        "\"goals\"",
+        "goal_name#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "tmp%3#0",
+        "\"goals\""
+      ]
+    },
+    "167": {
+      "op": "uncover 2",
+      "stack_out": [
+        "tmp%3#0",
+        "\"goals\"",
+        "goal_name#0"
+      ]
+    },
+    "169": {
+      "op": "concat",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0",
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "170": {
+      "op": "dup",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "box_prefixed_key%0#0 (copy)",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0",
+        "box_prefixed_key%0#0",
+        "box_prefixed_key%0#0 (copy)"
+      ]
+    },
+    "171": {
+      "op": "box_len",
+      "defined_out": [
+        "_%0#0",
+        "box_prefixed_key%0#0",
+        "maybe_exists%0#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0",
+        "box_prefixed_key%0#0",
+        "_%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "172": {
+      "op": "bury 1",
+      "stack_out": [
+        "tmp%3#0",
+        "box_prefixed_key%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "174": {
+      "error": "Goal does not exist",
+      "op": "assert // Goal does not exist",
+      "stack_out": [
+        "tmp%3#0",
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "175": {
+      "op": "dup",
+      "stack_out": [
+        "tmp%3#0",
+        "box_prefixed_key%0#0",
+        "box_prefixed_key%0#0 (copy)"
+      ]
+    },
+    "176": {
+      "op": "box_get",
+      "defined_out": [
+        "aggregate%box_get%1#0",
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0",
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "aggregate%box_get%1#0"
+      ]
+    },
+    "177": {
+      "op": "pop",
+      "stack_out": [
+        "tmp%3#0",
+        "box_prefixed_key%0#0",
+        "goal#0"
+      ]
+    },
+    "178": {
+      "op": "pushint 16",
+      "defined_out": [
+        "16",
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0",
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "16"
+      ]
+    },
+    "180": {
+      "op": "extract_uint64",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "tmp%3#0",
+        "values%0#0"
+      ],
+      "stack_out": [
+        "tmp%3#0",
+        "box_prefixed_key%0#0",
+        "values%0#0"
+      ]
+    },
+    "181": {
+      "op": "uncover 2",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "values%0#0",
+        "tmp%3#0"
+      ]
+    },
+    "183": {
+      "op": "+",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "tmp%6#0"
+      ]
+    },
+    "184": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "box_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "185": {
+      "op": "pushint 16"
+    },
+    "187": {
+      "op": "swap",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "16",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "188": {
+      "op": "box_replace",
+      "stack_out": []
+    },
+    "189": {
+      "op": "intc_1 // 1",
+      "stack_out": [
+        "1"
+      ]
+    },
+    "190": {
+      "op": "return",
+      "stack_out": []
+    },
+    "191": {
+      "subroutine": "smart_contracts.piggy_contract.contract.SaveGoalContract.withdraw[routing]",
+      "params": {},
+      "block": "withdraw",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "194": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "195": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)",
+        "0"
+      ]
+    },
+    "196": {
+      "error": "invalid array length header",
+      "op": "extract_uint16 // on error: invalid array length header",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "197": {
+      "op": "intc_2 // 2",
+      "defined_out": [
+        "2",
+        "aggregate%array_length%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "aggregate%array_length%0#0",
+        "2"
+      ]
+    },
+    "198": {
+      "op": "+",
+      "defined_out": [
+        "add%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "add%0#0"
+      ]
+    },
+    "199": {
+      "op": "dig 1",
+      "stack_out": [
+        "tmp%0#0",
+        "add%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "201": {
+      "op": "len",
+      "defined_out": [
+        "add%0#0",
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "add%0#0",
+        "len%0#0"
+      ]
+    },
+    "202": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "eq%0#0"
+      ]
+    },
+    "203": {
+      "error": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
+      "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "204": {
+      "op": "extract 2 0",
+      "defined_out": [
+        "goal_name#0"
+      ],
+      "stack_out": [
+        "goal_name#0"
+      ]
+    },
+    "207": {
+      "op": "bytec_0 // \"goals\"",
+      "defined_out": [
+        "\"goals\"",
+        "goal_name#0"
+      ],
+      "stack_out": [
+        "goal_name#0",
+        "\"goals\""
+      ]
+    },
+    "208": {
+      "op": "swap",
+      "stack_out": [
+        "\"goals\"",
+        "goal_name#0"
+      ]
+    },
+    "209": {
+      "op": "concat",
+      "defined_out": [
+        "box_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "210": {
+      "op": "dup",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "box_prefixed_key%0#0 (copy)"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "box_prefixed_key%0#0 (copy)"
+      ]
+    },
+    "211": {
+      "op": "box_len",
+      "defined_out": [
+        "_%0#0",
+        "box_prefixed_key%0#0",
+        "maybe_exists%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "_%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "212": {
+      "op": "bury 1",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "214": {
+      "error": "Goal does not exist",
+      "op": "assert // Goal does not exist",
+      "stack_out": [
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "215": {
+      "op": "dup",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "box_prefixed_key%0#0 (copy)"
+      ]
+    },
+    "216": {
+      "op": "box_get",
+      "defined_out": [
+        "aggregate%box_get%1#0",
+        "box_prefixed_key%0#0",
+        "goal#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "aggregate%box_get%1#0"
+      ]
+    },
+    "217": {
+      "op": "pop",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "goal#0"
+      ]
+    },
+    "218": {
+      "op": "dup",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "goal#0 (copy)"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "goal#0 (copy)"
+      ]
+    },
+    "219": {
+      "op": "pushint 16",
+      "defined_out": [
+        "16",
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "goal#0 (copy)"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "goal#0 (copy)",
+        "16"
+      ]
+    },
+    "221": {
+      "op": "extract_uint64",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "values%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "values%0#0"
+      ]
+    },
+    "222": {
+      "op": "dig 1",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "values%0#0",
+        "goal#0 (copy)"
+      ]
+    },
+    "224": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "values%0#0",
+        "goal#0 (copy)",
+        "0"
+      ]
+    },
+    "225": {
+      "op": "extract_uint64",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "values%0#0",
+        "values%1#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "values%0#0",
+        "values%1#0"
+      ]
+    },
+    "226": {
+      "op": "dig 1",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "values%0#0",
+        "values%0#0 (copy)",
+        "values%1#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "values%0#0",
+        "values%1#0",
+        "values%0#0 (copy)"
+      ]
+    },
+    "228": {
+      "op": "<=",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "target_met#0",
+        "values%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "values%0#0",
+        "target_met#0"
+      ]
+    },
+    "229": {
+      "op": "global LatestTimestamp",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "target_met#0",
+        "tmp%1#1",
+        "values%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "values%0#0",
+        "target_met#0",
+        "tmp%1#1"
+      ]
+    },
+    "231": {
+      "op": "uncover 3",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "values%0#0",
+        "target_met#0",
+        "tmp%1#1",
+        "goal#0"
+      ]
+    },
+    "233": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "box_prefixed_key%0#0",
+        "goal#0",
+        "target_met#0",
+        "tmp%1#1",
+        "values%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "values%0#0",
+        "target_met#0",
+        "tmp%1#1",
+        "goal#0",
+        "8"
+      ]
+    },
+    "234": {
+      "op": "extract_uint64",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "target_met#0",
+        "tmp%1#1",
+        "values%0#0",
+        "values%2#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "values%0#0",
+        "target_met#0",
+        "tmp%1#1",
+        "values%2#0"
+      ]
+    },
+    "235": {
+      "op": ">=",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "deadline_passed#0",
+        "target_met#0",
+        "values%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "values%0#0",
+        "target_met#0",
+        "deadline_passed#0"
+      ]
+    },
+    "236": {
+      "op": "||",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "tmp%3#0",
+        "values%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "values%0#0",
+        "tmp%3#0"
+      ]
+    },
+    "237": {
+      "error": "Patience! Your goal is not met and the deadline hasn't passed.",
+      "op": "assert // Patience! Your goal is not met and the deadline hasn't passed.",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "values%0#0"
+      ]
+    },
+    "238": {
+      "op": "itxn_begin"
+    },
+    "239": {
+      "op": "txn Sender",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "inner_txn_params%0%%param_Receiver_idx_0#0",
+        "values%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "values%0#0",
+        "inner_txn_params%0%%param_Receiver_idx_0#0"
+      ]
+    },
+    "241": {
+      "op": "itxn_field Receiver"
+    },
+    "243": {
+      "op": "itxn_field Amount",
+      "stack_out": [
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "245": {
+      "op": "intc_1 // pay",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "pay"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "pay"
+      ]
+    },
+    "246": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": [
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "248": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "box_prefixed_key%0#0",
+        "0"
+      ]
+    },
+    "249": {
+      "op": "itxn_field Fee",
+      "stack_out": [
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "251": {
+      "op": "itxn_submit"
+    },
+    "252": {
+      "op": "box_del",
+      "defined_out": [
+        "{box_del}"
+      ],
+      "stack_out": [
+        "{box_del}"
+      ]
+    },
+    "253": {
+      "op": "pop",
+      "stack_out": []
+    },
+    "254": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "255": {
+      "op": "return",
+      "stack_out": []
+    }
+  }
+}

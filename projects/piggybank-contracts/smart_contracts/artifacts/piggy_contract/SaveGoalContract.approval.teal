@@ -1,0 +1,264 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 0 1 2 8
+    bytecblock "goals"
+    // smart_contracts/piggy_contract/contract.py:10
+    // class SaveGoalContract(ARC4Contract):
+    txn NumAppArgs
+    bz main___algopy_default_create@12
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    assert
+    pushbytess 0x0a12d1af 0x56e4c6c3 0x20f59070 // method "create_goal(string,uint64,uint64)void", method "deposit(pay,string)void", method "withdraw(string)void"
+    txna ApplicationArgs 0
+    match create_goal deposit withdraw
+    err
+
+main___algopy_default_create@12:
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    return
+
+
+// smart_contracts.piggy_contract.contract.SaveGoalContract.create_goal[routing]() -> void:
+create_goal:
+    // smart_contracts/piggy_contract/contract.py:16
+    // @algopy.arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/piggy_contract/contract.py:19
+    // assert goal_name not in self.goals, "Goal name already exists!"
+    bytec_0 // "goals"
+    uncover 3
+    concat
+    dup
+    box_len
+    bury 1
+    !
+    assert // Goal name already exists!
+    // smart_contracts/piggy_contract/contract.py:20
+    // assert deadline > Global.latest_timestamp, "Deadline must be in the future"
+    dig 1
+    global LatestTimestamp
+    >
+    assert // Deadline must be in the future
+    // smart_contracts/piggy_contract/contract.py:22-27
+    // # Initialize the goal with 0 balance
+    // self.goals[goal_name] = Goal(
+    //     target_amount=target,
+    //     deadline=deadline,
+    //     current_amount=UInt64(0)
+    // )
+    uncover 2
+    itob
+    uncover 2
+    itob
+    concat
+    // smart_contracts/piggy_contract/contract.py:26
+    // current_amount=UInt64(0)
+    intc_0 // 0
+    // smart_contracts/piggy_contract/contract.py:22-27
+    // # Initialize the goal with 0 balance
+    // self.goals[goal_name] = Goal(
+    //     target_amount=target,
+    //     deadline=deadline,
+    //     current_amount=UInt64(0)
+    // )
+    itob
+    concat
+    box_put
+    // smart_contracts/piggy_contract/contract.py:16
+    // @algopy.arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.piggy_contract.contract.SaveGoalContract.deposit[routing]() -> void:
+deposit:
+    // smart_contracts/piggy_contract/contract.py:29
+    // @algopy.arc4.abimethod
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/piggy_contract/contract.py:32
+    // assert ptxn.receiver == Global.current_application_address, "Payment must be sent to the contract escrow"
+    dig 1
+    gtxns Receiver
+    global CurrentApplicationAddress
+    ==
+    assert // Payment must be sent to the contract escrow
+    // smart_contracts/piggy_contract/contract.py:33
+    // assert ptxn.amount > 0, "Deposit must be greater than 0"
+    swap
+    gtxns Amount
+    dup
+    assert // Deposit must be greater than 0
+    // smart_contracts/piggy_contract/contract.py:34
+    // assert goal_name in self.goals, "Goal does not exist"
+    bytec_0 // "goals"
+    uncover 2
+    concat
+    dup
+    box_len
+    bury 1
+    assert // Goal does not exist
+    // smart_contracts/piggy_contract/contract.py:36-37
+    // # FIX: Explicitly copy the struct out of the box into a local variable
+    // goal = self.goals[goal_name].copy()
+    dup
+    box_get
+    pop
+    // smart_contracts/piggy_contract/contract.py:39-40
+    // # Update the balance
+    // goal.current_amount += ptxn.amount
+    pushint 16
+    extract_uint64
+    uncover 2
+    +
+    itob
+    // smart_contracts/piggy_contract/contract.py:42-43
+    // # FIX: Explicitly copy it back into the state
+    // self.goals[goal_name] = goal.copy()
+    pushint 16
+    swap
+    box_replace
+    // smart_contracts/piggy_contract/contract.py:29
+    // @algopy.arc4.abimethod
+    intc_1 // 1
+    return
+
+
+// smart_contracts.piggy_contract.contract.SaveGoalContract.withdraw[routing]() -> void:
+withdraw:
+    // smart_contracts/piggy_contract/contract.py:45
+    // @algopy.arc4.abimethod
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/piggy_contract/contract.py:48
+    // assert goal_name in self.goals, "Goal does not exist"
+    bytec_0 // "goals"
+    swap
+    concat
+    dup
+    box_len
+    bury 1
+    assert // Goal does not exist
+    // smart_contracts/piggy_contract/contract.py:50-51
+    // # FIX: Explicitly copy the struct out of the box
+    // goal = self.goals[goal_name].copy()
+    dup
+    box_get
+    pop
+    // smart_contracts/piggy_contract/contract.py:53-54
+    // # THE LOCKING LOGIC: Target reached OR Deadline passed
+    // target_met = goal.current_amount >= goal.target_amount
+    dup
+    pushint 16
+    extract_uint64
+    dig 1
+    intc_0 // 0
+    extract_uint64
+    dig 1
+    <=
+    // smart_contracts/piggy_contract/contract.py:55
+    // deadline_passed = Global.latest_timestamp >= goal.deadline
+    global LatestTimestamp
+    uncover 3
+    intc_3 // 8
+    extract_uint64
+    >=
+    // smart_contracts/piggy_contract/contract.py:57
+    // assert target_met or deadline_passed, "Patience! Your goal is not met and the deadline hasn't passed."
+    ||
+    assert // Patience! Your goal is not met and the deadline hasn't passed.
+    // smart_contracts/piggy_contract/contract.py:59-63
+    // # The contract sends the saved ALGO back to the user
+    // algopy.itxn.Payment(
+    //     receiver=Txn.sender,
+    //     amount=goal.current_amount
+    // ).submit()
+    itxn_begin
+    // smart_contracts/piggy_contract/contract.py:61
+    // receiver=Txn.sender,
+    txn Sender
+    itxn_field Receiver
+    itxn_field Amount
+    // smart_contracts/piggy_contract/contract.py:59-60
+    // # The contract sends the saved ALGO back to the user
+    // algopy.itxn.Payment(
+    intc_1 // pay
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/piggy_contract/contract.py:59-63
+    // # The contract sends the saved ALGO back to the user
+    // algopy.itxn.Payment(
+    //     receiver=Txn.sender,
+    //     amount=goal.current_amount
+    // ).submit()
+    itxn_submit
+    // smart_contracts/piggy_contract/contract.py:65-66
+    // # Delete the box to free up storage space
+    // del self.goals[goal_name]
+    box_del
+    pop
+    // smart_contracts/piggy_contract/contract.py:45
+    // @algopy.arc4.abimethod
+    intc_1 // 1
+    return
